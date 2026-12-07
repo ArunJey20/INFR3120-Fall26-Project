@@ -1,3 +1,7 @@
 import { Routes } from '@angular/router';
+import { Home } from './home/home';
 
-export const routes: Routes = [];
+// Sets the routes for the website
+export const routes: Routes = [
+    { path: '', component: Home }
+];
