@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 var bcrypt = require('bcryptjs');
 var User = require('../models/user');
+var passport = require('passport');
 
 // Registers a new user
 router.post('/register', async function(req, res) {
@@ -57,6 +58,59 @@ router.post('/register', async function(req, res) {
 
         res.status(500).json({
             message: 'Registration failed'
+        });
+    }
+});
+
+// Logs the user into ShiftTrack
+router.post('/login', function(req, res, next) {
+    passport.authenticate('local', function(err, user) {
+        if (err) {
+            return next(err);
+        }
+
+        if (!user) {
+            return res.status(401).json({
+                message: 'Invalid username or password'
+            });
+        }
+
+        req.logIn(user, function(err) {
+            if (err) {
+                return next(err);
+            }
+
+            res.json({
+                message: 'Login successful',
+                username: user.username
+            });
+        });
+    })(req, res, next);
+});
+
+// Logs the user out of ShiftTrack
+router.post('/logout', function(req, res, next) {
+    req.logout(function(err) {
+        if (err) {
+            return next(err);
+        }
+
+        res.json({
+            message: 'Logout successful'
+        });
+    });
+});
+
+// Checks if the user is logged in
+router.get('/status', function(req, res) {
+    if (req.isAuthenticated()) {
+        res.json({
+            loggedIn: true,
+            username: req.user.username
+        });
+    } else {
+        res.json({
+            loggedIn: false
         });
     }
 });
