@@ -51,4 +51,4 @@ https://github.com/ArunJey20/INFR3120-Fall26-Project
 ## Group Members
 
 - Arunjan Jeyapalan
-- [Partner's full name]
+- Moh Chowdhury
