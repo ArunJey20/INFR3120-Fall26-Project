@@ -1,1 +1,42 @@
-<p>add-shift works!</p>
+<main>
+    <!-- displays the add shift page heading -->
+    <h1>Add Shift</h1>
+
+    <!-- form for entering work shift information -->
+    <form (ngSubmit)="addShift()">
+
+        <!-- enter the date of the shift -->
+        <label for="shiftDate">Shift Date:</label>
+        <input type="date" id="shiftDate" name="shiftDate"
+            [(ngModel)]="shiftDate" required>
+
+        <br><br>
+
+        <!-- enter the starting time -->
+        <label for="startTime">Start Time:</label>
+        <input type="time" id="startTime" name="startTime"
+            [(ngModel)]="startTime" required>
+
+        <br><br>
+
+        <!-- enter the ending time -->
+        <label for="endTime">End Time:</label>
+        <input type="time" id="endTime" name="endTime"
+            [(ngModel)]="endTime" required>
+
+        <br><br>
+
+        <!-- enter the hourly wage -->
+        <label for="hourlyWage">Hourly Wage ($):</label>
+        <input type="number" id="hourlyWage" name="hourlyWage"
+            [(ngModel)]="hourlyWage" min="0" step="0.01" required>
+
+        <br><br>
+
+        <!-- submits the shift information -->
+        <button type="submit">Add Shift</button>
+
+    </form>
+
+    <p>{{ message() }}</p>
+</main>

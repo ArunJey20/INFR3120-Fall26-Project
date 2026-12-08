@@ -1,1 +1,46 @@
-<p>shift-history works!</p>
+<div class="shift-history">
+
+    <!-- Displays the page heading -->
+    <h1>Shift History</h1>
+
+    <p>{{ message() }}</p>
+
+    <!-- Loops through all saved shifts -->
+    @for (shift of shifts(); track shift._id) {
+
+        <!-- Displays the saved shift information -->
+        <div class="shift-details">
+            <h3>Shift Date</h3>
+            <p>{{ shift.shiftDate }}</p>
+        </div>
+
+        <div class="shift-details">
+            <h3>Start Time</h3>
+            <p>{{ shift.startTime }}</p>
+        </div>
+
+        <div class="shift-details">
+            <h3>End Time</h3>
+            <p>{{ shift.endTime }}</p>
+        </div>
+
+        <div class="shift-details">
+            <h3>Hourly Wage</h3>
+            <p>${{ shift.hourlyWage }}</p>
+        </div>
+
+        <!-- Allows users to edit or delete a shift -->
+        <div class="shift-actions">
+            <a [routerLink]="['/edit-shift', shift._id]">
+                Edit
+            </a>
+
+            <button (click)="deleteShift(shift._id)">
+                Delete
+            </button>
+        </div>
+
+        <hr>
+    }
+
+</div>
