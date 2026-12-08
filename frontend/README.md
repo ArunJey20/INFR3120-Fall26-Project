@@ -1,59 +1,56 @@
-# Frontend
+# ShiftTrack
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+INFR3120 - Web and Scripting Programming
+Ontario Tech University
 
-## Development server
+## Project Description
 
-To start a local development server, run:
+ShiftTrack is a website we created to help users keep track of their work shifts, hours and estimated pay.
 
-```bash
-ng serve
-```
+For Part 2, we added Angular, user authentication and the ability to add, edit and delete shifts. Users can also view their total hours worked and estimated earnings.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Group Contributions
 
-## Code scaffolding
+Moh Chowdhury:
+- Backend development
+- MongoDB database
+- User authentication and protected routes
+- Backend deployment
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Arun Jeyapalan:
+- Angular frontend
+- Website design and navigation
+- Shift management pages and pay calculations
+- Frontend deployment and integration
 
-```bash
-ng generate component component-name
-```
+We both worked on testing the website.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Technologies Used
 
-```bash
-ng generate --help
-```
+Angular, TypeScript, HTML, CSS, Node.js, Express,
+MongoDB, Mongoose, Passport.js, GitHub and Render.
 
-## Building
+## Course References
 
-To build the project run:
+- INFR3120 lecture materials and tutorials
+- MEAN Stack Development
+- MongoDB lectures
+- JavaScript Chapters 8, 9 and 10
+- CRUD Part 1 example
+- Previous ShiftTrack and Trackment assignments
 
-```bash
-ng build
-```
+## Website Design
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+We wanted to keep the appearance of the website similar to what we created in Part 1, so we kept our original logo and colour scheme. We made a few changes to the layout and added styling to the new pages.
 
-## Running unit tests
+## Live Website
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+https://shifttrack-frontend.onrender.com
 
-```bash
-ng test
-```
+## Backend
 
-## Running end-to-end tests
+https://shifttrack-backend.onrender.com
 
-For end-to-end (e2e) testing, run:
+## GitHub Repository
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+https://github.com/ArunJey20/INFR3120-Fall26-Project
