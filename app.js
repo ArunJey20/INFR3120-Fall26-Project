@@ -39,6 +39,11 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Location of the compiled Angular website
+var angularPath = path.join(__dirname, 'frontend', 'dist', 'frontend', 'browser');
+
+app.use(express.static(angularPath));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Configures the user session
@@ -65,9 +70,20 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
+// User authentication routes
+app.use('/users', usersRouter);
+
+// Serves Angular website pages
+app.get(['/', '/login', '/register', '/add-shift', '/shift-history'], function(req, res, next) {
+    res.sendFile(path.join(angularPath, 'index.html'), function(err) {
+        if (err) {
+            next();
+        }
+    });
+});
+
 // Application routes
 app.use('/', indexRouter);
-app.use('/users', usersRouter);
 
 // Catch 404 errors
 app.use(function(req, res, next) {
