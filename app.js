@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var cors = require('cors');
 
 // Imports session and authentication packages
 var session = require('express-session');
@@ -28,6 +29,15 @@ if (isProduction) {
     app.set('trust proxy', 1);
 }
 
+// Allows Angular to communicate with the backend
+app.use(cors({
+    origin: [
+        'https://shifttrack-frontend.onrender.com',
+        'http://localhost:4200'
+    ],
+    credentials: true
+}));
+
 // Connect ShiftTrack to MongoDB Atlas
 connectDB();
 
@@ -39,6 +49,25 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Rejects requests from untrusted websites that modify data
+app.use(function(req, res, next) {
+    var origin = req.get('Origin');
+
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+        if (origin &&
+            origin !== 'https://shifttrack-frontend.onrender.com' &&
+            origin !== 'https://shifttrack-backend.onrender.com' &&
+            origin !== 'http://localhost:4200' &&
+            origin !== 'http://localhost:3000') {
+            return res.status(403).json({
+                message: 'Origin not allowed'
+            });
+        }
+    }
+
+    next();
+});
 
 // Location of the compiled Angular website
 var angularPath = path.join(__dirname, 'frontend', 'dist', 'frontend', 'browser');
@@ -61,7 +90,7 @@ app.use(session({
     cookie: {
         httpOnly: true,
         secure: isProduction,
-        sameSite: 'lax',
+        sameSite: isProduction ? 'none' : 'lax',
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
