@@ -166,13 +166,17 @@ ChatGPT was used to assist with code development,
 authentication implementation, debugging, testing
 and documentation.
 
+
 ## Live Website
 
 Part 1:
 https://shifttrack.onrender.com
 
-Part 2 frontend and backend links will be added
-after successful deployment.
+Part 2 - Final Release:
+https://shifttrack-backend.onrender.com
+
+The Angular frontend and Express backend are hosted
+together on Render and connected to MongoDB Atlas.
 
 ## GitHub Repository
 
