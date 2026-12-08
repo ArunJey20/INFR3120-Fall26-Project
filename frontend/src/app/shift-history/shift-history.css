@@ -1,6 +1,27 @@
-/* styles the shift action buttons */
+/* Styles each saved shift in one box */
+.shift-details {
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 25px;
+    max-width: 600px;
+}
+
+/* Styles the shift information */
+.shift-details h3 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.shift-details p {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Styles the shift action buttons */
 .shift-actions {
-    margin: 20px 0;
+    margin-top: 20px;
 }
 
 .shift-actions a,

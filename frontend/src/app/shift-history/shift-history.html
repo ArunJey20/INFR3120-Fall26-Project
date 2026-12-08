@@ -5,42 +5,58 @@
 
     <p>{{ message() }}</p>
 
+    <!-- Displays the total hours and earnings -->
+    <div class="shift-details">
+        <h2>Shift Summary</h2>
+
+        <h3>Total Shifts</h3>
+        <p>{{ shifts().length }}</p>
+
+        <h3>Total Hours</h3>
+        <p>{{ getTotalHours().toFixed(2) }} hours</p>
+
+        <h3>Total Estimated Earnings</h3>
+        <p>${{ getTotalPay().toFixed(2) }}</p>
+    </div>
+
     <!-- Loops through all saved shifts -->
     @for (shift of shifts(); track shift._id) {
 
-        <!-- Displays the saved shift information -->
+        <!-- Displays each shift in one box -->
         <div class="shift-details">
+
             <h3>Shift Date</h3>
             <p>{{ shift.shiftDate }}</p>
-        </div>
 
-        <div class="shift-details">
             <h3>Start Time</h3>
             <p>{{ shift.startTime }}</p>
-        </div>
 
-        <div class="shift-details">
             <h3>End Time</h3>
             <p>{{ shift.endTime }}</p>
-        </div>
 
-        <div class="shift-details">
             <h3>Hourly Wage</h3>
             <p>${{ shift.hourlyWage }}</p>
+
+            <h3>Hours Worked</h3>
+            <p>{{ getHours(shift).toFixed(2) }} hours</p>
+
+            <h3>Estimated Earnings</h3>
+            <p>${{ getPay(shift).toFixed(2) }}</p>
+
+            <!-- Allows users to edit or delete a shift -->
+            <div class="shift-actions">
+
+                <a [routerLink]="['/edit-shift', shift._id]">
+                    Edit
+                </a>
+
+                <button (click)="deleteShift(shift._id)">
+                    Delete
+                </button>
+
+            </div>
+
         </div>
-
-        <!-- Allows users to edit or delete a shift -->
-        <div class="shift-actions">
-            <a [routerLink]="['/edit-shift', shift._id]">
-                Edit
-            </a>
-
-            <button (click)="deleteShift(shift._id)">
-                Delete
-            </button>
-        </div>
-
-        <hr>
     }
 
 </div>

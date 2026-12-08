@@ -37,6 +37,49 @@ export class ShiftHistory implements OnInit {
         });
     }
 
+    // Calculates the hours worked for a shift
+    getHours(shift: any) {
+        let start = shift.startTime.split(':');
+        let end = shift.endTime.split(':');
+
+        let startMinutes = Number(start[0]) * 60 + Number(start[1]);
+        let endMinutes = Number(end[0]) * 60 + Number(end[1]);
+
+        // Handles overnight shifts
+        if (endMinutes < startMinutes) {
+            endMinutes = endMinutes + 1440;
+        }
+
+        return (endMinutes - startMinutes) / 60;
+    }
+
+    // Calculates the estimated pay for a shift
+    getPay(shift: any) {
+        return this.getHours(shift) * shift.hourlyWage;
+    }
+
+    // Calculates the total hours worked
+    getTotalHours() {
+        let total = 0;
+
+        for (let shift of this.shifts()) {
+            total = total + this.getHours(shift);
+        }
+
+        return total;
+    }
+
+    // Calculates the total estimated earnings
+    getTotalPay() {
+        let total = 0;
+
+        for (let shift of this.shifts()) {
+            total = total + this.getPay(shift);
+        }
+
+        return total;
+    }
+
     // Deletes the selected shift
     deleteShift(id: string) {
         if (confirm('Are you sure you want to delete this shift?')) {
@@ -53,5 +96,3 @@ export class ShiftHistory implements OnInit {
         }
     }
 }
-
-
