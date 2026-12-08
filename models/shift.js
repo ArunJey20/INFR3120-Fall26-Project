@@ -1,4 +1,3 @@
-
 var mongoose = require('mongoose');
 var Schema = mongoose.Schema;
 
@@ -7,7 +6,13 @@ var ShiftSchema = new Schema({
     shiftDate: String,
     startTime: String,
     endTime: String,
-    hourlyWage: Number
+    hourlyWage: Number,
+
+    // Identifies the user who owns the shift
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'User'
+    }
 });
 
 // Creates the Shift model for MongoDB
