@@ -1,25 +1,30 @@
 <div class="Nav-Bar">
-  <!-- displays the website logo and name -->
-  <header>
-    <img src="/logo.png" alt="ShiftTrack Logo" class="logo">
-    <h2>ShiftTrack</h2>
-  </header>
+    <!-- displays the website logo and name -->
+    <header>
+        <img src="/logo.png" alt="ShiftTrack Logo" class="logo">
+        <h2>ShiftTrack</h2>
+    </header>
 
-  <nav>
-    <a routerLink="/">Home</a>
-    <!--Link to redirect to homepage-->
+    <nav>
+        <a routerLink="/">Home</a>
+        <!--Link to redirect to homepage-->
 
-    <!--Link to view previous shifts-->
-    <a routerLink="/shift-history">Shift History</a>
+        <!--Link to view previous shifts-->
+        <a routerLink="/shift-history">Shift History</a>
 
-    <a routerLink="/add-shift">Add Shift</a>
-    <!--Link to add a new shift-->
-    <!--Link to login page-->
-    <a routerLink="/login">Login</a>
+        <a routerLink="/add-shift">Add Shift</a>
+        <!--Link to add a new shift-->
+        <!--Link to login page-->
+        <!-- Displays login or logout depending on authentication -->
+        @if (loggedIn()) {
+        <a routerLink="/login" (click)="$event.preventDefault(); logout()">Logout</a>
+        } @else {
+        <a routerLink="/login">Login</a>
+        }
 
-  </nav>
-  
+    </nav>
 
-  <div class="clear"></div>
-  <!--resets float-->
+
+    <div class="clear"></div>
+    <!--resets float-->
 </div>
