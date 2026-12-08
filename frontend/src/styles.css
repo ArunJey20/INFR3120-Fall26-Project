@@ -137,3 +137,56 @@ body {
     margin-bottom: 10px;
 }
 
+/* styles the login and registration forms */
+app-login form,
+app-register form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 400px;
+}
+
+/* displays the labels above the input fields */
+app-login label,
+app-register label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* styles the input fields */
+app-login input,
+app-register input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* styles the login and register buttons */
+app-login button,
+app-register button {
+    background-color: #64c9a4;
+    color: #293241;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+/* prevents the footer from covering page content */
+app-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+app-footer {
+    margin-top: auto;
+}
+
+footer {
+    position: static;
+}
